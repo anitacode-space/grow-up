@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowUp! - พื้นที่พัฒนาตัวเองที่น่ารักและสม่ำเสมอ</title>
+    <!-- Google Fonts: Outfit & Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Cute Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements for cute atmosphere -->
+    <div class="bg-bubble bubble-1"></div>
+    <div class="bg-bubble bubble-2"></div>
+    <div class="bg-bubble bubble-3"></div>
+
+    <div class="container">
+        <!-- HEADER WIDGET -->
+        <header class="widget header-widget">
+            <div class="header-profile">
+                <div class="avatar-container">
+                    <div class="avatar-ring"></div>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFD0EC'/><circle cx='35' cy='45' r='6' fill='%23333'/><circle cx='65' cy='45' r='6' fill='%23333'/><path d='M 35 65 Q 50 80 65 65' stroke='%23333' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='25' cy='53' r='5' fill='%23FFA4B4' opacity='0.6'/><circle cx='75' cy='53' r='5' fill='%23FFA4B4' opacity='0.6'/></svg>" alt="Avatar" class="avatar">
+                </div>
+                <div class="profile-info">
+                    <h1>สวัสดีชาวนักพัฒนาตัวเอง! <span class="wave">👋</span></h1>
+                    <p class="greeting-subtitle">วันนี้มาสร้างก้าวเล็กๆ ที่ยิ่งใหญ่ไปด้วยกันนะ</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <span class="stat-val" id="streak-count">0</span>
+                    <span class="stat-lbl">🔥 วันต่อเนื่อง</span>
+                </div>
+                <div class="theme-toggle-container">
+                    <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- GRID LAYOUT MAIN CONTENT -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: MICRO-KPI HABIT TRACKER (SPAN 2 ROWS) -->
+            <section class="widget habit-widget">
+                <div class="widget-header">
+                    <div class="title-with-icon">
+                        <div class="icon-wrapper color-green">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h2>Micro-KPI Habit Tracker</h2>
+                            <p class="widget-desc">ทำสิ่งเล็กๆ อย่างสม่ำเสมอในทุกวัน</p>
+                        </div>
+                    </div>
+                    <span class="badge color-green" id="kpi-score">KPI: 0%</span>
+                </div>
+
+                <div class="kpi-progress-container">
+                    <div class="kpi-progress-bar">
+                        <div class="kpi-progress-fill" id="kpi-progress-fill" style="width: 0%;"></div>
+                        <div class="kpi-progress-emoji" id="kpi-progress-emoji">🌱</div>
+                    </div>
+                    <p class="progress-text" id="kpi-status-text">วันนี้ยังไม่ได้เริ่มเลย! มาเริ่มสร้างความสำเร็จทีละนิดกันนะ ✨</p>
+                </div>
+
+                <div class="habit-list-container">
+                    <div id="habit-list" class="habit-list">
+                        <!-- Habit items will be inserted here by JS -->
+                    </div>
+                </div>
+
+                <form id="add-habit-form" class="add-habit-form">
+                    <input type="text" id="new-habit-input" placeholder="เพิ่มนิสัยเล็กๆ ของคุณ เช่น ดื่มน้ำ 1 แก้ว..." required maxlength="40">
+                    <button type="submit" class="btn-add-habit" aria-label="Add Habit">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- COLUMN 2: AUDIOBOOK PLAYER (ฟังหนังสือเสียง) -->
+            <section class="widget audiobook-widget">
+                <div class="widget-header">
+                    <div class="title-with-icon">
+                        <div class="icon-wrapper color-purple">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <div>
+                            <h2>สปอตไลท์หนังสือเสียง</h2>
+                            <p class="widget-desc">สรุปสาระสำคัญที่คุณฟังได้ขณะผ่อนคลาย</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audiobook-player">
+                    <!-- Cassette / Vinyl Graphic -->
+                    <div class="tape-container">
+                        <div class="tape-body" id="tape-graphic">
+                            <div class="tape-reel reel-left" id="reel-left"></div>
+                            <div class="tape-reel reel-right" id="reel-right"></div>
+                            <div class="tape-label">
+                                <span class="tape-title" id="active-book-title">Atomic Habits</span>
+                                <span class="tape-subtitle" id="active-book-author">James Clear</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="audiobook-controls">
+                        <div class="track-info">
+                            <span class="current-time" id="player-time">00:00</span>
+                            <div class="audio-progress-bar" id="audio-progress-container">
+                                <div class="audio-progress-fill" id="audio-progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <span class="duration-time" id="player-duration">01:30</span>
+                        </div>
+
+                        <div class="playback-buttons">
+                            <button id="prev-book-btn" class="btn-ctrl" title="เล่มก่อนหน้า"><i class="fas fa-backward-step"></i></button>
+                            <button id="play-book-btn" class="btn-play" title="เล่น/หยุด"><i class="fas fa-play"></i></button>
+                            <button id="next-book-btn" class="btn-ctrl" title="เล่มถัดไป"><i class="fas fa-forward-step"></i></button>
+                        </div>
+
+                        <div class="player-options">
+                            <div class="speed-control">
+                                <i class="fas fa-gauge-high"></i>
+                                <select id="speech-speed" aria-label="Speech Speed">
+                                    <option value="0.8">0.8x ช้าลง</option>
+                                    <option value="1" selected>1.0x ปกติ</option>
+                                    <option value="1.2">1.2x เร็วขึ้น</option>
+                                    <option value="1.5">1.5x รวดเร็ว</option>
+                                </select>
+                            </div>
+                            <button id="tts-voice-toggle" class="btn-option-toggle" title="เปลี่ยนเสียงอ่าน"><i class="fas fa-volume-high"></i> เสียง</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-playlist">
+                    <p class="playlist-header">เลือกหนังสือที่ต้องการฟัง:</p>
+                    <div class="playlist-items" id="playlist-container">
+                        <!-- Playlists items will be injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 3: MORNING ROUTINE TECHNIQUES (เทคนิคตื่นเช้า) -->
+            <section class="widget morning-widget">
+                <div class="widget-header">
+                    <div class="title-with-icon">
+                        <div class="icon-wrapper color-orange">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div>
+                            <h2>เทคนิคตื่นเช้าทรงพลัง</h2>
+                            <p class="widget-desc">สร้างนิสัยเช้าวันใหม่แบบไม่เหนื่อยล้า</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="morning-tips-carousel">
+                    <div class="morning-tip-card active" id="tip-card">
+                        <div class="tip-num" id="tip-num">กฎข้อที่ 1</div>
+                        <h3 id="tip-title">กฎ 5 วินาที (5-Second Rule)</h3>
+                        <p id="tip-desc">เมื่อลืมตาตื่นและรู้สึกไม่อยากลุก ให้นับถอยหลัง 5-4-3-2-1 แล้วลุกทันที! วิธีนี้จะช่วยบล็อกการลังเลของสมองก่อนที่ความเกียจคร้านจะทำงาน</p>
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                        <span class="dot" data-index="3"></span>
+                    </div>
+                </div>
+
+                <div class="morning-checklist-section">
+                    <h4><i class="fas fa-check-double"></i> กิจกรรมเช้าสดใส (Interactive Checklist)</h4>
+                    <div class="morning-checklist">
+                        <label class="check-item">
+                            <input type="checkbox" class="morning-check-input" data-weight="10">
+                            <span class="check-custom"></span>
+                            <span class="check-text">บิดขี้เกียจและสูดหายใจลึก 5 ครั้ง 🧘</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="morning-check-input" data-weight="15">
+                            <span class="check-custom"></span>
+                            <span class="check-text">ดื่มน้ำเปล่า 1 แก้วทันทีเพื่อปลุกร่างกาย 💧</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="morning-check-input" data-weight="15">
+                            <span class="check-custom"></span>
+                            <span class="check-text">เปิดม่านรับแสงแดดยามเช้า 5 นาที ☀️</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="morning-check-input" data-weight="20">
+                            <span class="check-custom"></span>
+                            <span class="check-text">งดดูสมาร์ทโฟน 30 นาทีแรกหลังตื่น 📱🚫</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 4: SUCCESS STORIES (ตัวอย่างคนสำเร็จ) -->
+            <section class="widget success-stories-widget">
+                <div class="widget-header">
+                    <div class="title-with-icon">
+                        <div class="icon-wrapper color-blue">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <h2>ถอดรหัสคนสำเร็จ</h2>
+                            <p class="widget-desc">เรียนรู้นิสัยสำคัญจากคนดังระดับโลก</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stories-grid" id="stories-container">
+                    <!-- Success stories injected by JS -->
+                </div>
+            </section>
+
+            <!-- COLUMN 5: ARTICLES (บทความพัฒนาตนเอง) -->
+            <section class="widget articles-widget">
+                <div class="widget-header">
+                    <div class="title-with-icon">
+                        <div class="icon-wrapper color-red">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h2>บทความพัฒนาตัวเอง</h2>
+                            <p class="widget-desc">สร้างความเข้าใจและแรงบันดาลใจใหม่ๆ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="articles-grid" id="articles-container">
+                    <!-- Article cards injected by JS -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>สร้างขึ้นด้วยความใส่ใจ 💖 เพื่อชีวิตที่เติบโตขึ้น 1% ทุกวัน</p>
+            <p class="version">GrowUp Dashboard v1.0 • HTML, CSS, Vanilla JS</p>
+        </footer>
+    </div>
+
+    <!-- ARTICLE READER MODAL (SLIDE OVER / POPUP) -->
+    <div class="modal" id="article-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-category" id="modal-category">Mindset</div>
+                <button class="btn-close-modal" id="close-modal-btn" aria-label="Close Modal">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modal-title">พลังแห่งการทำสิ่งเล็กๆ วันละ 1% (Atomic Habits Summary)</h2>
+                <div class="modal-meta">
+                    <span><i class="far fa-clock"></i> เวลาอ่านประมาณ <strong id="modal-read-time">5</strong> นาที</span>
+                    <span>•</span>
+                    <span>ผู้เขียน: ทีม GrowUp</span>
+                </div>
+                <div class="modal-text" id="modal-body-text">
+                    <!-- Text content loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS STORY MODAL -->
+    <div class="modal" id="story-modal">
+        <div class="modal-overlay" id="story-modal-overlay"></div>
+        <div class="modal-content story-modal-content">
+            <div class="modal-header">
+                <div class="modal-category" id="story-modal-category">Role Model</div>
+                <button class="btn-close-modal" id="close-story-modal-btn" aria-label="Close Modal">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="story-profile-header">
+                    <div class="story-avatar-container" id="story-modal-avatar">
+                        <!-- Custom SVG Avatar -->
+                    </div>
+                    <div class="story-profile-titles">
+                        <h2 class="modal-title" id="story-modal-name">Steve Jobs</h2>
+                        <p class="story-tagline" id="story-modal-tagline">ผู้เปลี่ยนโลกด้วยนวัตกรรมและความโฟกัสที่เฉียบคม</p>
+                    </div>
+                </div>
+                <hr class="story-divider">
+                <div class="modal-text">
+                    <h3>🔑 นิสัยพัฒนาตัวเองที่ทำให้สำเร็จ:</h3>
+                    <ul class="habits-bullets" id="story-modal-habits">
+                        <!-- Habits listed -->
+                    </ul>
+                    <h3>📖 เรื่องราวแรงบันดาลใจ:</h3>
+                    <p id="story-modal-bio">เรื่องย่อชีวประวัติและการต่อสู้</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Library for KPI 100% Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Main JS Application -->
+    <script src="app.js"></script>
+</body>
+</html>
